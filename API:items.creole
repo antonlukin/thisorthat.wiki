@@ -1,0 +1,211 @@
+= /items =
+//Работа с вопросами//
+
+Содержание:
+<<toc>>
+
+== GET /items/get ==
+//Получить список непросмотренных пользователем записей//
+
+
+**Запрос:**
+{{{
+GET /items/get/[:count]
+}}}
+
+**Авторизация:**
+{{{
+Для этого метода авторизация необязательна. В случае, если заголовок Authorization не отправлен, в ответе вернутся случайные вопросы. 
+}}}
+
+**Параметры запроса:**
+{{{
+[:count] — количество запрашиваемых вопросов (по умолчанию равен 10)
+}}}
+
+**Ответ сервера:**
+{{{
+Array
+(
+    [:id] => Array
+        (
+            [left_text] => %s
+            [right_text] => %s
+            [left_vote] => %i
+            [right_vote] => %i,
+            [moderate] => 1,
+        )
+
+     [:id] => Array
+        (
+            [left_text] => %s
+            [right_text] => %s
+            [left_vote] => %i
+            [right_vote] => %i,
+            [moderate] => 0,
+        )
+)
+}}}
+
+**Примеры запросов:**
+{{{
+curl -i -H "Authorization: Basic MTg6YjUwMDdkYzczMjliNjBkZTBmZjM4MGMxMjZiNGZjNTI=" -X GET  https://thisorthat.ru/api/items/get/10
+}}}
+
+\\ 
+
+== GET /items/show ==
+//Получить информацию по требуемым вопросам//
+
+**Запрос:**
+{{{
+GET /items/show/[:ids]
+}}}
+
+**Авторизация:**
+{{{
+Для этого метода авторизация необязательна. 
+}}}
+
+**Параметры запроса:**
+{{{
+[:ids] — id вопросов, разделенные запятой (без пробела)
+
+Максимальное количество принимаемых id — 20. 
+Все остальные значения учтены не будут.
+Повторяющиеся id будут удалены из запроса. 
+}}}
+
+**Ответ сервера:**
+{{{
+Array
+(
+    [:id] => Array
+        (
+            [left_text] => %s
+            [right_text] => %s
+            [left_vote] => %i
+            [right_vote] => %i
+            [approve] => %i
+            [reason] => %s
+        )
+
+     [:id] => Array
+        (
+            [left_text] => %s
+            [right_text] => %s
+            [left_vote] => %i
+            [right_vote] => %i
+            [approve] => %i
+            [reason] => %s
+        )
+)
+
+Здесь переменная approve может принимать 3 значения:
+0 — вопрос не проверен модератором
+1 — вопрос прошел модерацию
+2 — вопрос отклонен
+
+reason — причина отклонения вопроса
+}}}
+
+**Примеры запросов:**
+{{{
+curl -i -H "Authorization: Basic MTg6YjUwMDdkYzczMjliNjBkZTBmZjM4MGMxMjZiNGZjNTI=" -X GET  "https://thisorthat.ru/api/items/show/50,25,25"
+}}}
+
+\\ 
+
+== GET /items/self ==
+//Получить список вопросов, которые добавил пользователь//
+
+**Запрос:**
+{{{
+GET /items/self
+}}}
+
+**Авторизация:**
+{{{
+Авторизация обязательна
+}}}
+
+**Параметры запроса:**
+{{{
+Настраиваемых параметров нет
+}}}
+
+**Ответ сервера:**
+{{{
+Array
+(
+    [items] => Array(%i, %i, %i,..)
+)
+}}}
+
+**Примеры запросов:**
+{{{
+curl -i -H "Authorization: Basic MTg6YjUwMDdkYzczMjliNjBkZTBmZjM4MGMxMjZiNGZjNTI=" -X GET  "https://thisorthat.ru/api/items/self"
+}}}
+
+\\ 
+
+== POST /items/add ==
+//Добавить новую запись//
+
+**Запрос:**
+{{{
+POST /items/add/
+}}}
+
+**Авторизация:**
+{{{
+Для этого метода требуется авторизация.
+}}}
+
+**Параметры запроса:**
+{{{
+параметров нет
+}}}
+
+**POST данные:**
+{{{
+:items — структура с новыми вопросами:
+Array
+(
+     Array
+     (
+          [left_text] => %s,
+          [right_text] => %s
+     ),
+     Array
+     (
+          [left_text] => %s,
+          [right_text] => %s
+     )
+)
+
+Оба параметра являются обязательными и единственно возможными.
+Минимальная длина части вопроса — 4 символа. 
+Максимальная длина части вопроса — 150 символов.
+}}}
+
+**Ответ сервера:**
+{{{
+Array
+(
+    [items] => Array
+    (
+        %i, 
+        %i
+    )
+)
+}}}
+
+**Примеры запросов:**
+{{{
+curl -i -H "Authorization: Basic MTg6YjUwMDdkYzczMjliNjBkZTBmZjM4MGMxMjZiNGZjNTI=" -d '{"items":[{"left_text":"Красное вино","right_text":"Белое вино"}]}' -X POST  https://thisorthat.ru/api/items/add/
+}}}
+
+\\ 
+
+[[API|← Вернуться к описанию]]
