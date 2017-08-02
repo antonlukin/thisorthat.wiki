@@ -1,7 +1,5 @@
 == Описание методов API ==
 
-<<toc>>
-
 === Доступ к API ===
 **Адрес**: https://thisorthat.ru/api
 
