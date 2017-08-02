@@ -20,12 +20,12 @@
 \\ 
 
 === Методы ===
-* [[https://github.com/antonlukin/thisorthat-server/wiki/API:items|Работа с вопросами]]
-* [[https://github.com/antonlukin/thisorthat-server/wiki/API:views|Работа с ответами пользователя]]
-* [[https://github.com/antonlukin/thisorthat-server/wiki/API:users|Работа с пользователями]]
-* [[https://github.com/antonlukin/thisorthat-server/wiki/API:comments|Работа с комментариями]]
-* [[https://github.com/antonlukin/thisorthat-server/wiki/API:favorite|Работа с избранным]]
-* [[https://github.com/antonlukin/thisorthat-server/wiki/API:abuse|Работа с жалобами]]
+* Работа с вопросами: https://github.com/antonlukin/thisorthat-server/wiki/API:items
+* Работа с ответами пользователя: https://github.com/antonlukin/thisorthat-server/wiki/API:views
+* Работа с пользователями: https://github.com/antonlukin/thisorthat-server/wiki/API:users
+* Работа с комментариями: https://github.com/antonlukin/thisorthat-server/wiki/API:comments
+* Работа с избранным: https://github.com/antonlukin/thisorthat-server/wiki/API:favorite
+* Работа с жалобами: https://github.com/antonlukin/thisorthat-server/wiki/API:abuse
 
 \\ 
 
@@ -42,13 +42,15 @@
 {{{
 Authorization: Basic base64("id:token")
 }}}
-Идентификатор //id// и секретный ключ //token// клиент получает при [[https://github.com/antonlukin/thisorthat-server/wiki/API:users|регистрации пользователя]].
+Идентификатор //id// и секретный ключ //token// клиент получает при регистрации пользователя: 
+[[https://github.com/antonlukin/thisorthat-server/wiki/API:users|]].
 
 Функция //base64// форсирует строку в ASCII представление
 \\ 
 
 === Общие статусы и коды ошибок ===
-Сервер возвращает статусы выполнения запроса в соответствии с общепринятыми [[https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2_%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D1%8F_HTTP|кодами состояния]]
+Сервер возвращает статусы выполнения запроса в соответствии с общепринятыми кодами состояния:
+https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA_%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2_%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D1%8F_HTTP
 
 Например:
 {{{
