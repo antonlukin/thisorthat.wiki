@@ -1,0 +1,1 @@
+[&larr; Назад](https://github.com/antonlukin/thisorthat-api/wiki/Api)
