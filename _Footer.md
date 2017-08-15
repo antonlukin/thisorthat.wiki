@@ -1,1 +1,1 @@
-[&larr; Назад](https://github.com/antonlukin/thisorthat-api/wiki/Api)
+[&larr; На главную](https://github.com/antonlukin/thisorthat-api/wiki/Api)
