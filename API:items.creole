@@ -202,7 +202,3 @@ Array
 {{{
 curl -i -H "Authorization: Basic MTg6YjUwMDdkYzczMjliNjBkZTBmZjM4MGMxMjZiNGZjNTI=" -d '{"items":[{"left_text":"Красное вино","right_text":"Белое вино"}]}' -X POST  https://thisorthat.ru/api/items/add/
 }}}
-
-\\ 
-
-[[API|← Вернуться к описанию]]
