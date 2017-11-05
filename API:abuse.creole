@@ -44,7 +44,3 @@ Array
 {{{
 curl -i -H "Authorization: Basic MTg6YjUwMDdkYzczMjliNjBkZTBmZjM4MGMxMjZiNGZjNTI=" -d '{"abuse":{"2":"clone"}}' -X POST  https://thisorthat.ru/api/abuse/add/
 }}}
-
-\\ 
-
-[[API|← Вернуться к описанию]]
